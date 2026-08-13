@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winocr"
+version = "3.1.0"
+description = "插件化的截图识字 / 离线翻译 / AI 解读工具（连接抽象版）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["ocr", "screenshot", "translate", "offline", "plugin"]
+
+# core 层零依赖：只装这些就能跑 `python main.py doctor`
+dependencies = [
+    "Pillow>=9.0.0",
+]
+
+[project.optional-dependencies]
+ocr = ["numpy>=1.20.0", "onnxruntime>=1.23.2", "rapidocr>=3.9.0"]
+argos = ["ctranslate2>=4.0", "sentencepiece>=0.2.0"]
+attach = ["PyMuPDF>=1.24.0", "python-docx>=0.8.11", "openpyxl>=3.0.0"]
+hotkey = ["keyboard>=0.13.5"]
+full = [
+    "numpy>=1.20.0", "onnxruntime>=1.23.2", "rapidocr>=3.9.0",
+    "ctranslate2>=4.0", "sentencepiece>=0.2.0",
+    "PyMuPDF>=1.24.0", "python-docx>=0.8.11", "openpyxl>=3.0.0",
+    "keyboard>=0.13.5",
+]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+winocr = "main:main"
+
+[tool.setuptools]
+packages = ["winocr", "winocr.core", "winocr.services", "winocr.services.ocr",
+            "winocr.services.translate", "winocr.services.ai",
+            "winocr.services.capture", "winocr.services.attach",
+            "winocr.services.persistence", "winocr.ui", "winocr.ui.tk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
