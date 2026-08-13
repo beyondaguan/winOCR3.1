@@ -21,7 +21,7 @@
 
 获取方式（二选一）：
 
-1. **从 Releases 下载**（推荐）：进本仓库 **Releases** 页 → 下载 `WinOCR_3.1.0_资源包_models_vendor_*.7z` → 解压到项目根目录（内含 `models/` 与 `vendor/` 两个文件夹，直接合并即可）
+1. **从 Releases 下载**（推荐）：进本仓库 **Releases** 页 → 下载 `WinOCR_3.1.0_models_vendor_20260813_1409.7z` → 解压到项目根目录（内含 `models/` 与 `vendor/` 两个文件夹，直接合并即可）
 2. **不下载也能跑**：OCR 引擎会自动尝试联网加载 RapidOCR 官方模型；翻译回退链会自动跳过 argos、改用在线引擎（glm/hunyuan/bing/mymemory）——只是不再"完全离线"
 
 验证模型就位：`python main.py doctor`，看到 OCR 模型目录 `[存在]`、Argos 包目录有包即成功。
